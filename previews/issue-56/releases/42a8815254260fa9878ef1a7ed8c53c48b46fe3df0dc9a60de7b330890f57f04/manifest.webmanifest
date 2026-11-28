@@ -1,0 +1,15 @@
+{
+  "name": "Gothello",
+  "short_name": "Gothello",
+  "description": "相手の石を挟んで反転し、5つ並べる対戦ゲーム。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f9f6ee",
+  "theme_color": "#f9f6ee",
+  "icons": [
+    { "src": "./releases/42a8815254260fa9878ef1a7ed8c53c48b46fe3df0dc9a60de7b330890f57f04/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./releases/42a8815254260fa9878ef1a7ed8c53c48b46fe3df0dc9a60de7b330890f57f04/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

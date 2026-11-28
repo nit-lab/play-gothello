@@ -6,9 +6,9 @@
   <meta name="description" content="相手の石を挟んで反転し、5つ並べる対戦ゲーム。">
   <meta name="theme-color" content="#f9f6ee">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="apple-touch-icon" sizes="180x180" href="./releases/29bf7e34cc30d4806a40ccf72638f49a1bea8237877d8d086702189337251b9b/icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="./releases/29bf7e34cc30d4806a40ccf72638f49a1bea8237877d8d086702189337251b9b/style.css">
-  <script src="./releases/29bf7e34cc30d4806a40ccf72638f49a1bea8237877d8d086702189337251b9b/app.js" type="module"></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="./releases/42a8815254260fa9878ef1a7ed8c53c48b46fe3df0dc9a60de7b330890f57f04/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./releases/42a8815254260fa9878ef1a7ed8c53c48b46fe3df0dc9a60de7b330890f57f04/style.css">
+  <script src="./releases/42a8815254260fa9878ef1a7ed8c53c48b46fe3df0dc9a60de7b330890f57f04/app.js" type="module"></script>
   <title>Gothello</title>
 </head>
 <body>
@@ -17,7 +17,12 @@
       <div class="masthead-title">
         <h1>Gothello<span>.</span></h1>
         <div class="masthead-actions">
-          <button id="open-match-history" class="menu-button history-button" type="button" aria-haspopup="dialog" aria-controls="match-history">対戦履歴</button>
+          <button id="open-match-history" class="menu-button menu-icon-button" type="button" aria-label="対戦履歴" title="対戦履歴" aria-haspopup="dialog" aria-controls="match-history">
+            <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 11a9 9 0 1 1 2.35 7M3 5v6h6"/>
+              <path d="M12 7v5l3 2"/>
+            </svg>
+          </button>
           <button id="open-menu" class="menu-button menu-icon-button" type="button" aria-label="設定" aria-haspopup="dialog" aria-controls="game-menu">
             <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
               <path d="M10 2h4v2.4l1.7.7 1.7-1.7 3.2 3.2-1.7 1.7.7 1.7H22v4h-2.4l-.7 1.7 1.7 1.7-3.2 3.2-1.7-1.7-1.7.7V22h-4v-2.4l-1.7-.7-1.7 1.7-3.2-3.2 1.7-1.7-.7-1.7H2v-4h2.4l.7-1.7-1.7-1.7 3.2-3.2 1.7 1.7 1.7-.7z"/>
