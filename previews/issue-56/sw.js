@@ -1,4 +1,4 @@
-const release = "beadad9c7e69299e67e4431857772e36c0ae318ee50a026bc7dff98c31ad639e";
+const release = "0691b59d88bb94ca4d8de8f0f82a1cc24acac87c1ba8ac2384857476f3b2e8d4";
 const files = [
   "app.js",
   "engine.wasm",
