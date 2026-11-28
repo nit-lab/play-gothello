@@ -4,20 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#f9f6ee">
-  <link rel="stylesheet" href="./releases/0691b59d88bb94ca4d8de8f0f82a1cc24acac87c1ba8ac2384857476f3b2e8d4/style.css">
-  <script src="./releases/0691b59d88bb94ca4d8de8f0f82a1cc24acac87c1ba8ac2384857476f3b2e8d4/review.js" type="module"></script>
+  <link rel="stylesheet" href="./releases/6040c9fd1d9801fc4389180f95b1da718e992a7863cbcc671739b5091ede9646/style.css">
+  <script src="./releases/6040c9fd1d9801fc4389180f95b1da718e992a7863cbcc671739b5091ede9646/review.js" type="module"></script>
   <title>対局の振り返り · Gothello</title>
 </head>
 <body>
   <main class="review-page">
     <header class="review-header">
-      <a id="return-to-match" class="menu-button review-back" href="./">
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m12 5-7 7 7 7M5 12h14"/>
-        </svg>
-        <span>対局画面へ戻る</span>
-      </a>
-      <h1>対局の振り返り</h1>
+      <div class="review-title-row">
+        <a id="return-to-match" class="menu-button menu-icon-button review-back" href="./" aria-label="対局画面へ戻る" title="対局画面へ戻る">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 5-7 7 7 7M5 12h14"/>
+          </svg>
+        </a>
+        <h1>対局の振り返り</h1>
+      </div>
       <p id="review-result" hidden></p>
       <a class="download" download="gothello.jsonl" hidden>棋譜をダウンロード</a>
     </header>

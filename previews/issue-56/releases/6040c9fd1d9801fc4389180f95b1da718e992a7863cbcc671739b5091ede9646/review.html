@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#f9f6ee">
+  <link rel="stylesheet" href="./releases/6040c9fd1d9801fc4389180f95b1da718e992a7863cbcc671739b5091ede9646/style.css">
+  <script src="./releases/6040c9fd1d9801fc4389180f95b1da718e992a7863cbcc671739b5091ede9646/review.js" type="module"></script>
+  <title>対局の振り返り · Gothello</title>
+</head>
+<body>
+  <main class="review-page">
+    <header class="review-header">
+      <div class="review-title-row">
+        <a id="return-to-match" class="menu-button menu-icon-button review-back" href="./" aria-label="対局画面へ戻る" title="対局画面へ戻る">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 5-7 7 7 7M5 12h14"/>
+          </svg>
+        </a>
+        <h1>対局の振り返り</h1>
+      </div>
+      <p id="review-result" hidden></p>
+      <a class="download" download="gothello.jsonl" hidden>棋譜をダウンロード</a>
+    </header>
+    <p id="review-status" role="status">棋譜を分析しています…</p>
+    <nav id="review-turning-points" aria-labelledby="review-turning-title" hidden>
+      <h2 id="review-turning-title">形勢が動いた手</h2>
+      <ul></ul>
+    </nav>
+    <section id="review-timeline" aria-labelledby="review-timeline-title" hidden>
+      <h2 id="review-timeline-title">全着手</h2>
+      <p class="review-note">太枠は着手、青は反転、黄色は勝ち筋。形勢の推定には標準の評価設定を使います。</p>
+      <ol id="review-plies"></ol>
+      <a class="download" download="gothello.jsonl" hidden>棋譜をダウンロード</a>
+    </section>
+  </main>
+</body>
+</html>
