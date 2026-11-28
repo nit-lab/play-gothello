@@ -1,4 +1,4 @@
-const release = "42a8815254260fa9878ef1a7ed8c53c48b46fe3df0dc9a60de7b330890f57f04";
+const release = "beadad9c7e69299e67e4431857772e36c0ae318ee50a026bc7dff98c31ad639e";
 const files = [
   "app.js",
   "engine.wasm",
@@ -7,6 +7,7 @@ const files = [
   "icons/icon-512.png",
   "index.html",
   "manifest.webmanifest",
+  "match-history-store.js",
   "match-history.js",
   "offline.js",
   "review.html",
