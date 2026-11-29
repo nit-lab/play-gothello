@@ -1,4 +1,4 @@
-const release = "2dae79666600b564ba4a86233f89cddaaf661def3aed978d755d892225b2850b";
+const release = "af5fa28755fd89a28c27ac3bbab6e04e2d3fa58a404334af135b1bf104f7abb0";
 const files = [
   "app.js",
   "engine.wasm",
@@ -13,6 +13,7 @@ const files = [
   "review.html",
   "review.js",
   "style.css",
+  "theme.js",
   "wasm_exec.js",
   "worker.js",
 ];

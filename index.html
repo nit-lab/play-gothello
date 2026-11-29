@@ -6,9 +6,10 @@
   <meta name="description" content="相手の石を挟んで反転し、5つ並べる対戦ゲーム。">
   <meta name="theme-color" content="#f9f6ee">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="apple-touch-icon" sizes="180x180" href="./releases/2dae79666600b564ba4a86233f89cddaaf661def3aed978d755d892225b2850b/icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="./releases/2dae79666600b564ba4a86233f89cddaaf661def3aed978d755d892225b2850b/style.css">
-  <script src="./releases/2dae79666600b564ba4a86233f89cddaaf661def3aed978d755d892225b2850b/app.js" type="module"></script>
+  <link rel="apple-touch-icon" sizes="180x180" href="./releases/af5fa28755fd89a28c27ac3bbab6e04e2d3fa58a404334af135b1bf104f7abb0/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./releases/af5fa28755fd89a28c27ac3bbab6e04e2d3fa58a404334af135b1bf104f7abb0/style.css">
+  <script src="./releases/af5fa28755fd89a28c27ac3bbab6e04e2d3fa58a404334af135b1bf104f7abb0/theme.js"></script>
+  <script src="./releases/af5fa28755fd89a28c27ac3bbab6e04e2d3fa58a404334af135b1bf104f7abb0/app.js" type="module"></script>
   <title>Gothello</title>
 </head>
 <body>
@@ -80,6 +81,14 @@
           </svg>
         </button>
       </header>
+      <section class="appearance">
+        <h3><label for="color-theme">外観</label></h3>
+        <select id="color-theme">
+          <option value="system">端末の設定に合わせる</option>
+          <option value="light">ライト</option>
+          <option value="dark">ダーク</option>
+        </select>
+      </section>
       <section class="search-budget">
         <h3><label for="search-budget">思考バジェット</label></h3>
         <output id="search-budget-value" for="search-budget">50,000 ノード／手</output>
