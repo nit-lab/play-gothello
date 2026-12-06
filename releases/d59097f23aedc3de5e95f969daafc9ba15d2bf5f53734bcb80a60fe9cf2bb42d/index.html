@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="相手の石を挟んで反転し、5つ並べる対戦ゲーム。">
+  <meta name="theme-color" content="#f9f6ee">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="./releases/d59097f23aedc3de5e95f969daafc9ba15d2bf5f53734bcb80a60fe9cf2bb42d/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./releases/d59097f23aedc3de5e95f969daafc9ba15d2bf5f53734bcb80a60fe9cf2bb42d/style.css">
+  <script src="./releases/d59097f23aedc3de5e95f969daafc9ba15d2bf5f53734bcb80a60fe9cf2bb42d/theme.js"></script>
+  <script src="./releases/d59097f23aedc3de5e95f969daafc9ba15d2bf5f53734bcb80a60fe9cf2bb42d/app.js" type="module"></script>
+  <title>gocero</title>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div class="masthead-title">
+        <h1>gocero<span>.</span></h1>
+        <div class="masthead-actions">
+          <button id="open-match-history" class="menu-button menu-icon-button" type="button" aria-label="対戦履歴" title="対戦履歴" aria-haspopup="dialog" aria-controls="match-history">
+            <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 11a9 9 0 1 1 2.35 7M3 5v6h6"/>
+              <path d="M12 7v5l3 2"/>
+            </svg>
+          </button>
+          <button id="open-menu" class="menu-button menu-icon-button" type="button" aria-label="設定" aria-haspopup="dialog" aria-controls="game-menu">
+            <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+              <path d="M10 2h4v2.4l1.7.7 1.7-1.7 3.2 3.2-1.7 1.7.7 1.7H22v4h-2.4l-.7 1.7 1.7 1.7-3.2 3.2-1.7-1.7-1.7.7V22h-4v-2.4l-1.7-.7-1.7 1.7-3.2-3.2 1.7-1.7-.7-1.7H2v-4h2.4l.7-1.7-1.7-1.7 3.2-3.2 1.7 1.7 1.7-.7z"/>
+              <circle cx="12" cy="12" r="3.2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <p>挟んで返して、5つ並べる。</p>
+    </header>
+
+    <section class="game" aria-label="対局盤">
+      <div class="board-frame">
+        <div class="columns" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div>
+        <div class="rows" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+        <div id="board" class="board" role="group" aria-label="5 × 5 のマス"></div>
+        <div class="board-overlay">
+          <p id="status" class="board-status" role="status">対局エンジンを読み込んでいます…</p>
+        </div>
+      </div>
+      <div id="side-controls" class="side-controls" role="group" aria-label="先攻か後攻を選んで対局開始">
+        <button class="side-button" type="button" data-side="1" disabled>
+          <span class="side-face">
+            <span class="side-role"><i class="stone circle" aria-hidden="true"></i>先攻<span class="side-lead" aria-hidden="true" hidden>優勢</span></span>
+            <span class="side-note"></span>
+          </span>
+        </button>
+        <button class="side-button" type="button" data-side="2" disabled>
+          <span class="side-face">
+            <span class="side-role"><i class="stone cross" aria-hidden="true"></i>後攻<span class="side-lead" aria-hidden="true" hidden>優勢</span></span>
+            <span class="side-note"></span>
+          </span>
+        </button>
+      </div>
+      <div class="game-details">
+        <div class="move-reviews" role="group" aria-label="直近の着手の探索結果">
+          <p id="ai-search"><span class="move-player">AI</span> <span class="move-coordinate">—</span> <span class="move-evaluation"></span></p>
+          <p id="human-search"><span class="move-player">あなた</span> <span class="move-coordinate">—</span> <span class="move-evaluation"></span></p>
+        </div>
+        <button id="open-review" class="menu-button review-action" type="button" hidden>振り返り</button>
+        <button id="match-action" class="menu-button match-action" type="button" hidden disabled>待った</button>
+      </div>
+      <p id="match-history-error" class="history-error" role="status" hidden></p>
+      <p id="review-open-error" role="status" hidden></p>
+    </section>
+  </main>
+
+  <dialog id="game-menu" class="game-menu" aria-labelledby="menu-title">
+    <div class="menu-panel">
+      <header class="menu-header">
+        <h2 id="menu-title">設定</h2>
+        <button id="close-menu" class="menu-button menu-icon-button" type="button" aria-label="閉じる" autofocus>
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="m6 6 12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </header>
+      <section class="appearance">
+        <h3><label for="color-theme">外観</label></h3>
+        <select id="color-theme">
+          <option value="system">端末の設定に合わせる</option>
+          <option value="light">ライト</option>
+          <option value="dark">ダーク</option>
+        </select>
+      </section>
+      <section class="search-budget">
+        <h3><label for="search-budget">思考バジェット</label></h3>
+        <output id="search-budget-value" for="search-budget">50,000 ノード／手</output>
+        <input id="search-budget" type="range" min="10000" max="1000000" step="10000" value="50000" aria-describedby="search-budget-hint">
+        <p id="search-budget-hint">次の対局から適用</p>
+      </section>
+      <section class="profile">
+        <h3>AIの評価設定</h3>
+        <p id="profile-name">標準設定</p>
+        <label for="profile-file">評価設定ファイル（JSON）</label>
+        <input id="profile-file" type="file" accept=".json,application/json" disabled>
+        <button id="reset-profile" type="button" disabled>標準に戻す</button>
+        <p id="profile-message" role="status" hidden></p>
+      </section>
+      <a id="download" class="download" download="gocero.jsonl" hidden>棋譜をダウンロード</a>
+      <section class="rules">
+        <h3>遊び方</h3>
+        <p id="offline-ready" role="status" hidden>オフラインでも起動できます。</p>
+        <p>空いているマスに交互に石を置きます。新しい石と自分の石で挟んだ相手の石が反転します。四隅の石は反転しません。縦・横・斜めのいずれかで5つ並べると勝ちです。</p>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="match-history" class="game-menu history-dialog" aria-labelledby="match-history-title">
+    <div class="menu-panel">
+      <header class="menu-header">
+        <h2 id="match-history-title">対戦履歴</h2>
+        <button id="close-match-history" class="menu-button menu-icon-button" type="button" aria-label="閉じる" autofocus>
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="m6 6 12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </header>
+      <div id="match-history-summary" class="history-summary" aria-label="通算成績" role="group" hidden>
+        <p id="match-history-totals"></p>
+        <p id="match-history-sides"></p>
+      </div>
+      <p id="match-history-status" role="status"></p>
+      <ol id="match-history-list" class="history-list" aria-label="終局した対局"></ol>
+    </div>
+  </dialog>
+</body>
+</html>
