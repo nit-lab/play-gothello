@@ -9,7 +9,7 @@
   "background_color": "#f9f6ee",
   "theme_color": "#f9f6ee",
   "icons": [
-    { "src": "./releases/d59097f23aedc3de5e95f969daafc9ba15d2bf5f53734bcb80a60fe9cf2bb42d/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "./releases/d59097f23aedc3de5e95f969daafc9ba15d2bf5f53734bcb80a60fe9cf2bb42d/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "./releases/447ac5ef451d182e16c7c28ee0bd132132073fa80e6a1d72991121207e0e26e7/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./releases/447ac5ef451d182e16c7c28ee0bd132132073fa80e6a1d72991121207e0e26e7/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }
